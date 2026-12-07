@@ -1,0 +1,19 @@
+{
+  "name": "rag-pipeline",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/indexing.ts",
+    "index": "tsx src/indexing.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@qdrant/js-client-rest": "^1.0.0",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
