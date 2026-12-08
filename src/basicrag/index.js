@@ -3,7 +3,7 @@ import { chunkDocument } from "./chunkDoc.js";
 import { generateEmbedding } from "./embedding.js";
 import { storeEmbeddings } from "./storeEmbeddings.js";
 
-const filePath = "./src/docs/ViratKohli.txt";
+const filePath = "./src/docs/MSDhoni.txt"; // Replace with the path to your document
 
 const data = await loadDocument(filePath);
 

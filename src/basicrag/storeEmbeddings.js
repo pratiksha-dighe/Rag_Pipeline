@@ -1,9 +1,11 @@
 
 import { QdrantClient } from "@qdrant/js-client-rest";
 import "dotenv/config";
+import { randomUUID } from "node:crypto";
+
 
 const client = new QdrantClient({
-    url: process.env.QADRANT_HOST ,
+    url: process.env.QADRANT_HOST,
     apiKey: process.env.QADRANT_API_KEY,
 });
 
@@ -12,26 +14,30 @@ const VECTOR_SIZE = 384;
 
 export async function storeEmbeddings(embeddings, chunks, filePath) {
 
-    // Validate input
     if (embeddings.length !== chunks.length) {
         throw new Error("Embeddings and chunks count mismatch");
     }
 
-    // Prepare Qdrant points
-    const points = embeddings.map((embedding, index) => ({
-        id: index + 1,
-        vector: embedding,
-        payload: {
-            chunk: chunks[index],
-            source: filePath,
-            paragraph_index: index,
-            file_path: filePath,
-        },
-    }));
+    const points = embeddings.map((embedding, index) => {
 
-    // Correct Qdrant upsert syntax
+        if (embedding.length !== VECTOR_SIZE) {
+            throw new Error(`Invalid embedding size at index ${index}`);
+        }
+
+        return {
+            id: randomUUID(),
+            vector: embedding,
+            payload: {
+                chunk: chunks[index],
+                source: filePath,
+                paragraph_index: index,
+                file_path: filePath,
+            },
+        };
+    });
+
     await client.upsert(collectionName, {
-        points: points,
+        points,
         wait: true,
     });
 
