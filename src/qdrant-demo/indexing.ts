@@ -5,8 +5,8 @@ import "dotenv/config";
 
 // 2. Qdrant configuration
 const client = new QdrantClient({
-    url: process.env.QDRANT_HOST || "http://localhost:6333",
-    apiKey: process.env.QDRANT_API_KEY,
+    url: process.env.QADRANT_HOST,
+    apiKey: process.env.QADRANT_API_KEY,
 });
 
 // 3. Collection configuration

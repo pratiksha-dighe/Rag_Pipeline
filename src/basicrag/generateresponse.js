@@ -3,7 +3,7 @@ import { GoogleGenAI } from "@google/genai";
 import "dotenv/config";
 
 const ai = new GoogleGenAI({
-  apiKey:process.env.GEMINI_API_KEY,
+  apiKey: process.env.GEMINI_API_KEY,
 });
 
 const sleep = (ms) =>
@@ -19,11 +19,18 @@ export async function generateResponse(context, query) {
       const response = await ai.models.generateContent({
         model: "gemini-3.5-flash-lite",
         contents: `
-You are a helpful RAG assistant.
+You are a helpful AI assistant using a Retrieval-Augmented Generation system.
 
-Answer the question using ONLY the provided context.
-If the answer is unavailable, say:
-"I don't have enough information to answer this question."
+Answer the user's question using ONLY the provided context.
+
+Rules:
+1. Do not make up facts.
+2. If the answer is not available in the context, say:
+   "I could not find sufficient information in the provided documents."
+3. Every factual statement must include a source citation.
+4. Use the source IDs provided in the context.
+5. Cite sources using this format: [S1], [S2].
+6. Do not invent source IDs.
 
 Context:
 ${context}
@@ -31,7 +38,7 @@ ${context}
 Question:
 ${query}
 
-Answer:
+Provide a clear and concise answer with citations.
         `,
         config: {
           temperature: 0.2,
